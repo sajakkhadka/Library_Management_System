@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Author List</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+</head>
+<body>
+<div th:if="${message_delete}" class="alert alert-success alert-dismissible fade show" role="alert">
+<span th:text="${message_delete}"></span>
+<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+
+<div th:if="${message_edit}" class="alert alert-success alert-dismissible fade show" role="alert">
+<span th:text="${message_edit}"></span>
+<button type="button" class="btn-close" data-bs-dismiss="alert">
+</button>
+
+</div>
+<div class="container-fluid">
+	<div class="card-body">
+		<table class="table table-stripped table-bordered">
+			<thead>
+			<tr>
+			<th>S.N</th>
+			<th>First Name</th>
+			<th>Last Name</th>
+			<th>Bio</th>
+			<th>Action</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr th:each="value,valueStat : ${data.content}">
+			<td th:text="${valueStat.count}"></td>		
+			<td>[[${value.firstName}]]</td>	
+			<td>[[${value.lastName}]]</td>
+			<td>[[${value.bio}]]</td>
+			<td><a th:href="@{/authorEdit(id=${value.id})}"><input type="submit" value="Edit"></a>
+				<a th:href=@{/authorDelete(id=${value.id})}><input type="submit" value="Delete"></a>
+			<tr>
+			</tbody>
+			</table>
+			<div class="d-flex gap-2 align-items-center mt-3">
+
+    <form method="get" th:action="@{/getAuthorList}" class="d-flex gap-2">
+
+        <!-- KEEP CURRENT PAGE -->
+        <input type="hidden" name="page" th:value="${data.number}">
+
+        <!-- PAGE SIZE -->
+        <select name="pageSize" class="form-select">
+            <option value="5">Show 5</option>
+            <option value="10">Show 10</option>
+            <option value="20">Show 20</option>
+        </select>
+
+        <!-- SORT FIELD -->
+        <select name="sortField" class="form-select">
+            <option value="firstName">First Name</option>
+            <option value="lastName">Last Name</option>
+            <option value="bio">Bio</option>
+        </select>
+
+        <!-- SORT DIRECTION -->
+        <select name="sortDir" class="form-select">
+            <option value="asc">ASC</option>
+            <option value="desc">DESC</option>
+        </select>
+
+        <button class="btn btn-primary">Apply</button>
+
+    </form>
+
+</div>
+			
+	</div>
+	</div>
+</body>
+</html>

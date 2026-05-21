@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thmeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Edit Author</title>
+</head>
+<body>
+<div class="container-fluid">
+	<div class="card-header text-center bg-info">Add Author Details</div>
+	<div class="card-body">
+	<form action="/authorEdits" method="post" th:object="${user}">
+		<div class="row p-2 ">
+			<div class="col-3">First Name</div>
+			<div class="col-6"><input type="text" th:field="*{firstName}"></div>
+			
+		</div>
+		
+		<div class="row p-2">
+			<div class="col-3">Last Name</div>
+			<div class="col-6"><input type="text" th:field="*{lastName}"></div>
+			
+		</div>
+		
+		<div class="row p-2">
+			<div class="col-3">Bio</div>
+			<div class="col-6"><input type="text" th:field="*{bio}"></div>
+			
+		</div>
+		
+		<div class="row p-2">
+			<div class="col-3"></div>
+			<div class="col-6"><input type="submit" value="Add Author"></div>
+			
+		</div>
+
+</form>
+	</div>
+	<div class="card-footer text-center bg-warning"> CopyRight@2026</div>
+</div>
+</body>
+</html>

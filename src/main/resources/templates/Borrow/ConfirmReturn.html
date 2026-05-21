@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Confirm Return</title>
+</head>
+<body>
+<form action="/postReturnBook" method="post" th:object="${returnData}">
+ <p>Book Title: <span th:text="*{bookTitle}"></span></p>
+
+ <p>Member: <span th:text="*{memberName}"></span></p>
+
+ <p>Borrow Date: <span th:text="*{borrowDate}"></span></p>
+
+ <p>Due Date: <span th:text="*{dueDate}"></span></p>
+ 
+ <p>Fine: <span th:text="*{fine}"></span></p>
+ 
+  <input type="hidden" th:field="*{id}">
+ 
+ 
+ <button type="submit" class="btn btn-primary">Return Book</button>
+
+
+
+</form>
+</body>
+</html>

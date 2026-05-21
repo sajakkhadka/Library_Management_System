@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Book List</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<div class="container-fluid">
+<div class="card">
+<div class="card-header"></div>
+<div class="card-body">
+<table class="table table-striped table-bordered">
+<thead>
+<tr>
+<th>S.N</th>
+<th>Title</th>
+<th>publishYear</th>
+<th>Description</th>
+<th> Image</th>
+<th>Author</th>
+<th>Category</th>
+<th>Additional Detail</th>
+</tr>
+<tbody>
+<tr th:each="value,valueStat : ${data}">
+<td th:text="${valueStat.count}"></td>
+<td>[[${value.title}]]</td>
+<td>[[${value.publishYear}]]</td>
+<td>[[${value.description}]]</td>
+<td>
+    <img th:src="@{'/images/' + ${value.coverImage}}"
+         width="80" height="100"/>
+</td>
+
+<td><span th:each="a :${value.authors}">[[${a.firstName}]] [[${a.lastName}]]</span></td>
+<td><span th:each="a :${value.categorys}">[[${a.name}]]</span>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<form action="/getBookDetails" method="get">
+
+<input type="hidden" name="page" th:value="${data.number}">
+
+<select name="pageSize">
+<option value="5">5</option>
+<option value="10">10</option>
+<option value="20">20</option>
+</select>
+
+<select name="sortDir">
+<option value="asc">Asc</option>
+<option value="desc">Desc</option>
+</select>
+
+<select name="sortBy">
+<option value="title">Title</option>
+<option value="isbn">Isbn</option>
+</select>
+
+<button class="btn btn-primary">Apply</button>
+
+</form>
+</div>
+</body>
+</html>

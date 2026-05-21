@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th=http://www.thymeleaf.org>
+<head>
+<meta charset="UTF-8">
+<title>Borrowed Book List</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<div class="container-fluid">
+<div class="card">
+<div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+[[${message}]]
+<button type="button" class="btn btn-close" data-bs-dismiss="alert"></button>
+</div>
+<div class="card-header text-center">Borrow List</div>
+<div class="card-body">
+<table class="table table-striped table-bordered">
+<thead>
+<tr>
+<th>Book</th>
+<th>Member</th>
+<th>Borrow Date</th>
+<th>Due Date</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr th:each="value : ${borrowData}">
+<td>[[${value.bookTitle}]]</td>
+<td>[[${value.memberName}]]</td>
+<td>[[${value.borrowDate}]]</td>
+<td>[[${value.dueDate}]]</td>
+<td>
+<div th:if="${value.status == 'BORROWED'}">
+<a th:href="@{/returnBook(id=${value.id})}"><button class="btn btn-primary">Return Book</button></a>
+</div>
+<div th:if="${value.status=='RETURNED'}">
+<span style="color:green; font-weight:bold;">Returned</span>
+</div>
+</td>
+
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>
