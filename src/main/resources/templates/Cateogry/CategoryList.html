@@ -25,6 +25,8 @@
 	<tr th:each="value,valueStat : ${data.content}">
 	<td th:text="${valueStat.count}"></td>
 	<td>[[${value.name}]]</td>
+	<td><a th:href="@{/editCategory(id=${value.id})}"><input type="submit" value="Edit"></a>
+		<a th:href="@{/deleteCategory(id=${value.id})}"><input type="submit" value="Delete"></a></td>
 	</tr>
 	</tbody>
 	</table>

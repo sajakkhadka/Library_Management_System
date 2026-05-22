@@ -14,6 +14,7 @@ public interface CategoryService {
 	void updateCategory(CategoryDto c);
 	List<CategoryDto> getAllCategory();
 	Page<CategoryDto> getAllCategory(Pageable pagination);
+	CategoryDto getAllCategoryById(Long id);
 	
 
 }

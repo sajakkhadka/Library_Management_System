@@ -43,7 +43,7 @@ public class CategoryController {
 	}
 	
 	
-	@GetMapping("/getCateoryList")
+	@GetMapping("/getCategoryList")
 	public String getCategoryList(@RequestParam(name="page", defaultValue="0", required=false) int page,
 								  @RequestParam(name="pageSize", defaultValue="5", required=false) int pazeSize,
 								  @RequestParam(name="sortField", defaultValue="name") String sortField,
@@ -54,11 +54,26 @@ public class CategoryController {
 							Sort.by(sortField).descending();
 					
 					Pageable pageable=PageRequest.of(page, pazeSize, sort);
-					
-		
 		m.addAttribute("data",service.getAllCategory(pageable));
 		return "Cateogry/CategoryList";
 	}
-		
-
+	
+	
+	@GetMapping("/deleteCategory")
+	public String deleteCategory(@RequestParam("id") Long id) {
+		service.deleteCategory(id);
+		return "redirect:getCategoryList";
+	}
+	
+	@GetMapping("/editCategory")
+	public String editCategory(@RequestParam("id") Long id, Model m) {
+		m.addAttribute("data",service.getAllCategoryById(id));
+		return "Cateogry/EditCategory";
+	}
+	
+	@PostMapping("/editCategoryForm")
+	public String editPostCategory(@ModelAttribute CategoryDto aa) {
+		service.updateCategory(aa);
+		return "redirect:getCategoryList";
+	}
 }

@@ -62,6 +62,14 @@ public class CategoryServiceImp  implements CategoryService{
 		// TODO Auto-generated method stub
 		return mm;
 	}
+
+	@Override
+	public CategoryDto getAllCategoryById(Long id) {
+		// TODO Auto-generated method stub
+		Category aa=categoryRepo.findById(id).orElseThrow();
+		CategoryDto aq=mapper.map(aa, CategoryDto.class);
+		return aq;
+	}
 	
 	
 	
